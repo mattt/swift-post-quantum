@@ -1,0 +1,22 @@
+# Findings that scripts/scan.sh must report for this fixture, one per line:
+#   ID|class|location|match
+# The location is relative to this directory. The match is the API or setting
+# name that the pattern matched; for TLS-09 it is the URL scheme or
+# "NSExceptionDomains-entry". scripts/test-fixture.sh fails if a line is
+# missing or if the scanner reports a finding that is not listed.
+TLS-01|actionable|./Sources/APIClient.swift:7|tlsMaximumSupportedProtocolVersion
+TLS-04|actionable|./Info.plist:13|NSExceptionMinimumTLSVersion
+TLS-05|actionable|./Package.swift:7|.iOS(.v17)
+TLS-08|actionable|./Package.resolved:5|swift-nio-ssl 2.36.0 is before 2.37.1 (check the requirement in Package.swift before you change it)
+TLS-09|platform|./Info.plist:11|NSExceptionDomains-entry
+TLS-09|platform|./Sources/APIClient.swift:11|https://
+TLS-09|platform|./Sources/APIClient.swift:16|wss://
+TLS-09|platform|./Sources/APIClient.swift:17|https://
+TLS-09|platform|./Sources/APIClient.swift:18|https://
+TLS-09|platform|./Sources/APIClient.swift:22|https://
+KEX-01|actionable|./Sources/DeviceSync.swift:7|P256.KeyAgreement
+KEX-02|actionable|./Sources/DeviceSync.swift:10|P256_SHA256_AES_GCM_256
+SIG-01|actionable|./Sources/LicenseVerifier.swift:7|Curve25519.Signing
+SIG-01|actionable|./Sources/APIClient.swift:19|P256.Signing
+SYM-01|actionable|./Sources/Vault.swift:6|SymmetricKey(size: .bits128)
+PLAT-01|platform|./Sources/Attestation.swift:6|DCAppAttestService
